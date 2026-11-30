@@ -5,6 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Descomprimir zip
+        run: |
+          for z in *.zip; do [ -f "$z" ] && unzip -oq "$z"; done
+          find . -name settings.gradle.kts
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
